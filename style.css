@@ -1,4 +1,4 @@
-/* ===== RESET: now includes the real elements, not just ::before/::after ===== */
+/* ===== RESET ===== */
 *,
 *::before,
 *::after {
@@ -10,22 +10,22 @@
 :root {
     --serif: "Instrument Serif", Georgia, serif;
     --sans: "DM Sans", system-ui, sans-serif;
+
+    /* CHANGED: one variable controls the left indent of all hero text.
+       clamp(min, preferred, max) = shrinks smoothly on small screens
+       and never goes past 9rem on big ones. */
+    --gutter: clamp(1.25rem, 6vw, 9rem);
+}
+
+html,
+body {
+    margin: 0;
+    -webkit-text-size-adjust: 100%; /* NEW: stops iOS from auto-enlarging text in landscape */
 }
 
 body {
     font-family: var(--sans);
-}
-
-/* =====  no default margin, no forced size ===== */
-html,
-body {
-    margin: 0;
-
-}
-
-body {
     min-height: 100vh;
-    /* was width:100vw; height:100vh, which caused the overflow */
 }
 
 /* ===== HERO: sky background (layers listed top to bottom) ===== */
@@ -34,20 +34,12 @@ body {
     min-height: 100svh;
     overflow: hidden;
     color: #fff;
+    padding-bottom: 6rem; /* NEW: keeps buttons clear of the mountains when content gets tall on phones */
     background:
-        /* 1. teal-blue sky across the top, fading out by 45% height */
         linear-gradient(180deg, rgba(70, 130, 175, .90) 0%, rgba(95, 145, 185, .50) 18%, transparent 45%),
-
-        /* 2. coral glow coming in from the LEFT edge, centered at 55% height */
         radial-gradient(ellipse 65% 85% at 10% 65%, #e97b68 0%, rgba(230, 120, 101, 0.7) 45%, transparent 100%),
-
-        /* 3. purple wash on the RIGHT edge, centered at 40% height */
         radial-gradient(ellipse 60% 75% at 100% 40%, #8f78b0 0%, rgba(143, 120, 176, .80) 45%, transparent 100%),
-
-        /* 4. soft warm halo around the sun */
         radial-gradient(circle at 62% 67%, rgba(247, 200, 152, .45) 0%, transparent 28%),
-
-        /* 5. your photo */
         url("/src/img/h.avif") center/cover;
 }
 
@@ -55,18 +47,14 @@ body {
 .sun {
     position: absolute;
     right: 32%;
-    /* 606px of 1892px from the right edge */
     bottom: 18.5%;
-    /* bottom of the sun is 148px of 802px up */
     width: 12vw;
-    /* 225px at 1892px wide */
     max-width: 260px;
     min-width: 90px;
     aspect-ratio: 1;
     border-radius: 50%;
     background: #f7c898;
     box-shadow: 0 0 90px 30px rgba(247, 200, 152, .35);
-    /* glow */
 }
 
 /* ===== MOUNTAINS ===== */
@@ -76,22 +64,13 @@ body {
     bottom: 0;
     width: 100%;
     height: 37.5%;
-    /* 300px of 802px: where the peaks start */
     display: block;
 }
 
-.mtn-back {
-    z-index: 1;
-}
+.mtn-back  { z-index: 1; }
+.mtn-front { z-index: 2; }
 
-/* above the sun, so its lower half looks tinted */
-.mtn-front {
-    z-index: 2;
-}
-
-/* dark layer in front of everything */
-
-/* ===== CONTENT stays above the mountains ===== */
+/* ===== CONTENT ===== */
 .content {
     position: relative;
     z-index: 3;
@@ -101,7 +80,7 @@ body {
 .scroll {
     position: absolute;
     z-index: 3;
-    right: 190px;
+    right: clamp(1rem, 10vw, 190px); /* CHANGED: was fixed 190px */
     bottom: 25px;
     display: flex;
     align-items: center;
@@ -118,20 +97,21 @@ body {
     background: rgba(255, 255, 255, .6);
 }
 
-/* here start navbar */
-
+/* ===== NAVBAR ===== */
 .nav {
     display: flex;
-    justify-content: center;
     align-items: center;
     justify-content: space-between;
-    width: 75%;
+
+    /* CHANGED: was width:75% + margin-left:11.5rem (pushed the nav off-screen on small devices).
+       Now: as wide as 75rem, but never wider than the screen minus 2rem.
+       margin auto centers it. */
+    width: min(75rem, calc(100% - 2rem));
+    margin: 1rem auto 0;
+
     height: 4rem;
-    margin-top: 1rem;
-    margin-left: 11.5rem;
     padding: 0 1rem;
     background: rgba(43, 32, 51, 0.3);
-    /* a very light tint */
     border-color: rgba(255, 255, 255, 0.25);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -141,25 +121,22 @@ body {
 }
 
 /* whatsapp btn */
-
 .nav-btn {
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
     padding: 0.5rem 1rem;
-    /* smaller = closer to the red area */
     border-radius: 0.75rem;
     background: #fff;
     color: #000;
     font-size: 12px;
-    font-weight: 500;
     text-decoration: none;
     height: 2.5rem;
     cursor: pointer;
     font-family: "DM Sans", sans-serif;
     font-weight: 600;
-
+    white-space: nowrap; /* NEW: button text never wraps to 2 lines */
 }
 
 a {
@@ -167,8 +144,6 @@ a {
     transition: all 0.3s ease-in-out;
     text-decoration: none;
 }
-
-
 
 .icon {
     width: 1rem;
@@ -178,11 +153,9 @@ a {
     background-repeat: no-repeat;
     display: flex;
     justify-content: center;
-    /* Centers horizontally */
     align-items: center;
     margin-left: .5rem;
     cursor: pointer;
-
 }
 
 .title {
@@ -193,41 +166,36 @@ a {
     background-repeat: no-repeat;
     display: flex;
     justify-content: center;
-    /* Centers horizontally */
     align-items: center;
     margin-left: .5rem;
     margin-top: 3.5rem;
     cursor: pointer;
-
+    flex-shrink: 0; /* NEW: logo can't get squashed by flex */
 }
 
+/* CHANGED: the huge fixed paddings (15rem) are now fluid with clamp() */
 .package {
-    margin-left: 5rem;
-    padding-left: 15rem;
+    margin-left: clamp(0rem, 4vw, 5rem);
+    padding-left: clamp(0rem, 12vw, 15rem);
     cursor: pointer;
-
 }
-
 
 .about {
-    /* margin-left: 2rem;
-    padding-left: 2rem; */
     cursor: pointer;
-
 }
 
 .faq {
-    margin-right: 5rem;
-    padding-right: 15rem;
+    margin-right: clamp(0rem, 4vw, 5rem);
+    padding-right: clamp(0rem, 12vw, 15rem);
     cursor: pointer;
 }
 
-.nav-text{
-        color: #ffffff;
-    }
+.nav-text {
+    color: #ffffff;
+}
 
-
-/* hero text(titles) */
+/* ===== HERO TEXT ===== */
+/* CHANGED: margin-left 9rem / 3rem → var(--gutter), so everything lines up and shrinks together */
 .eyebrow {
     font-family: "DM Sans", sans-serif;
     font-size: 10px;
@@ -235,20 +203,21 @@ a {
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.85);
-    margin-left: 9rem;
+    margin-left: var(--gutter);
     margin-top: 3.5rem;
 }
 
 .hero-title {
     font-family: "Instrument Serif", serif;
     font-weight: 400;
-    font-size: clamp(4rem, 9vw, 8rem);
+    font-size: clamp(3rem, 9vw, 8rem); /* CHANGED: min 4rem → 3rem so it fits 320px phones */
     line-height: 0.95;
     letter-spacing: -0.03em;
     color: #fff;
-    margin-left: 3rem;
+    margin-left: max(var(--gutter) - 6rem, 1.25rem); /* keeps your original 6rem offset (9rem → 3rem) on desktop, never below 1.25rem */
+    margin-right: 1.25rem; /* NEW: stops long words touching the right edge */
     margin-top: 1rem;
-
+    overflow-wrap: break-word; /* NEW: safety net for long words */
 }
 
 .hero-title em {
@@ -258,14 +227,16 @@ a {
 
 .hero-text {
     font-family: "DM Sans", sans-serif;
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 2.2vw, 1.25rem); /* CHANGED: fluid size */
     line-height: 1.7;
     color: #fff1ec;
-    margin-left: 3rem;
+    margin-left: max(var(--gutter) - 6rem, 1.25rem);
+    margin-right: 1.25rem;
     margin-top: 1.2rem;
-
+    max-width: 40rem; /* NEW: keeps line length readable on wide screens */
 }
 
+/* ===== HERO BUTTONS ===== */
 .hero-bottom-btn {
     width: 13rem;
     height: 3rem;
@@ -274,25 +245,22 @@ a {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 0.5rem 0rem;
+    padding: 0.5rem 0;
     color: #fff1ec;
     background: #f17863;
     font-family: "DM Sans", sans-serif;
     font-weight: 600;
-    margin-left: 9rem;
-    margin-top: 3.5rem;
-    /* padding-right: .5rem; */
+    margin-left: 0;              /* CHANGED: indent now comes from .bottom-btns */
+    margin-top: 0;               /* CHANGED: spacing now comes from .bottom-btns */
     border-radius: 1rem;
     position: relative;
     z-index: 3;
     cursor: pointer;
 }
 
-
-.hero-bottom-btn>a {
+.hero-bottom-btn > a {
     color: #fff1ec;
 }
-
 
 .hero-bottom-arrow {
     width: 1.5rem;
@@ -302,72 +270,214 @@ a {
     background-repeat: no-repeat;
     display: flex;
     justify-content: center;
-    /* Centers horizontally */
     align-items: center;
     cursor: pointer;
     margin-left: .9rem;
-
 }
-
 
 .hero-bottom-btn-2 {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 3rem;
-  padding: 0.5rem 1rem;
-  margin-left: 1rem;
-  margin-top: 3.5rem;
-  border-radius: 1rem;
-  background: #fff;
-  color: #000;
-  font-family: "DM Sans", sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  position: relative;
-  z-index: 3;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 3rem;
+    padding: 0.5rem 1rem;
+    margin: 0;                   /* CHANGED: was margin-left:1rem; margin-top:3.5rem */
+    border-radius: 1rem;
+    background: #fff;
+    color: #000;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
 }
 
-
-
-/* for botton horizontal flex */
+/* CHANGED: the row now owns indent, top spacing and gap, and can WRAP.
+   Before, the two buttons were forced side by side and overflowed on phones. */
 .bottom-btns {
     display: flex;
-
+    flex-wrap: wrap;             /* NEW: buttons drop to a new line when there's no room */
+    gap: 1rem;                   /* NEW: replaces margin-left:1rem; also spaces wrapped rows */
+    margin-left: var(--gutter);
+    margin-right: 1.25rem;
+    margin-top: 3.5rem;
 }
 
 .hero-bottom-btn,
 .hero-bottom-btn-2 {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .hero-bottom-btn:hover,
 .hero-bottom-btn-2:hover {
-  transform: translateY(-3px);
+    transform: translateY(-3px);
 }
 
 .hero-bottom-btn:active,
 .hero-bottom-btn-2:active {
-  transform: translateY(0);
+    transform: translateY(0);
 }
 
 .hero-bottom-btn::after,
 .hero-bottom-btn-2::after {
-  content: "";
-  width: 16px;
-  height: 16px;
-  margin-left: 0.5rem;
-  flex-shrink: 0;
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8L22 12L18 16'/%3E%3Cpath d='M2 12H22'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8L22 12L18 16'/%3E%3Cpath d='M2 12H22'/%3E%3C/svg%3E") center / contain no-repeat;
-  transition: transform 0.25s ease;
+    content: "";
+    width: 16px;
+    height: 16px;
+    margin-left: 0.5rem;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8L22 12L18 16'/%3E%3Cpath d='M2 12H22'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8L22 12L18 16'/%3E%3Cpath d='M2 12H22'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 0.25s ease;
 }
 
 .hero-bottom-btn:hover::after,
 .hero-bottom-btn-2:hover::after {
-  transform: translateX(4px);
+    transform: translateX(4px);
+}
+
+
+/* =====================================================
+   RESPONSIVE BREAKPOINTS (desktop-first: max-width)
+   ===================================================== */
+
+/* ---------- TABLET (≤ 1024px) ---------- */
+@media (max-width: 1024px) {
+    :root {
+        --gutter: clamp(1.25rem, 8vw, 4rem);
+    }
+
+    .nav {
+        height: 3.5rem;
+    }
+
+    .title {
+        width: 4rem;
+        height: 4rem;
+        margin-top: 2.5rem; /* smaller logo, smaller drop below the bar */
+    }
+
+    /* the big side paddings are what pushed nav items apart; drop them */
+    .package,
+    .faq {
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav {
+        gap: 1rem;
+    }
+
+    .eyebrow {
+        margin-top: 3rem;
+    }
+
+    .bottom-btns {
+        margin-top: 2.5rem;
+    }
+
+    .scroll {
+        right: 2rem;
+    }
+}
+
+/* ---------- PHONE (≤ 640px) ---------- */
+@media (max-width: 640px) {
+    :root {
+        --gutter: 1.25rem;
+    }
+
+    .nav {
+        width: calc(100% - 1.5rem);
+        height: 3.25rem;
+        padding: 0 0.75rem;
+        border-radius: 1.1rem;
+        gap: 0.6rem;
+        font-size: 13px;
+    }
+
+    .title {
+        width: 3rem;
+        height: 3rem;
+        margin: 0;          /* sit inside the bar instead of hanging below it */
+    }
+
+    .nav-btn {
+        height: 2.2rem;
+        padding: 0.4rem 0.75rem;
+        font-size: 11px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        margin-top: 2.25rem;
+    }
+
+    .hero-title,
+    .hero-text {
+        margin-left: var(--gutter);
+    }
+
+    .hero-title {
+        font-size: clamp(2.75rem, 14vw, 4rem);
+    }
+
+    .hero-text {
+        line-height: 1.6;
+    }
+
+    .bottom-btns {
+        flex-direction: column;   /* stack the two buttons */
+        gap: 0.75rem;
+        margin-top: 2rem;
+    }
+
+    .hero-bottom-btn,
+    .hero-bottom-btn-2 {
+        width: 100%;              /* full-width = easy thumb target */
+        max-width: 20rem;
+        height: 3rem;
+    }
+
+    .sun {
+        width: 22vw;
+        right: 15%;
+        bottom: 20%;
+        min-width: 70px;
+        box-shadow: 0 0 50px 18px rgba(247, 200, 152, .35); /* lighter glow = less overflow & cheaper to paint */
+    }
+
+    .mtn {
+        height: 28%;              /* shorter mountains so text has more room on tall, narrow screens */
+    }
+
+    .scroll {
+        display: none;            /* decorative; would collide with the buttons */
+    }
+}
+
+/* ---------- SMALL PHONES (≤ 380px) ---------- */
+@media (max-width: 380px) {
+    .nav {
+        font-size: 12px;
+        gap: 0.4rem;
+    }
+
+    .nav-btn {
+        padding: 0.4rem 0.55rem;
+        font-size: 10px;
+    }
+}
+
+/* ---------- SHORT LANDSCAPE PHONES ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;         /* don't force 100svh when the screen is only ~350px tall */
+        padding-bottom: 8rem;
+    }
+
+    .eyebrow { margin-top: 1.5rem; }
+    .bottom-btns { margin-top: 1.5rem; }
 }
