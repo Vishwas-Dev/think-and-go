@@ -210,7 +210,7 @@ a {
 .hero-title {
     font-family: "Instrument Serif", serif;
     font-weight: 400;
-    font-size: clamp(3rem, 9vw, 8rem); /* CHANGED: min 4rem → 3rem so it fits 320px phones */
+    font-size: clamp(3rem, 9vw, 7rem); /* CHANGED: min 4rem → 3rem so it fits 320px phones */
     line-height: 0.95;
     letter-spacing: -0.03em;
     color: #fff;
