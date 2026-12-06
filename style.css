@@ -20,7 +20,8 @@
 html,
 body {
     margin: 0;
-    -webkit-text-size-adjust: 100%; /* NEW: stops iOS from auto-enlarging text in landscape */
+    -webkit-text-size-adjust: 100%;
+    /* NEW: stops iOS from auto-enlarging text in landscape */
 }
 
 body {
@@ -34,7 +35,8 @@ body {
     min-height: 100svh;
     overflow: hidden;
     color: #fff;
-    padding-bottom: 6rem; /* NEW: keeps buttons clear of the mountains when content gets tall on phones */
+    padding-bottom: 6rem;
+    /* NEW: keeps buttons clear of the mountains when content gets tall on phones */
     background:
         linear-gradient(180deg, rgba(70, 130, 175, .90) 0%, rgba(95, 145, 185, .50) 18%, transparent 45%),
         radial-gradient(ellipse 65% 85% at 10% 65%, #e97b68 0%, rgba(230, 120, 101, 0.7) 45%, transparent 100%),
@@ -67,8 +69,13 @@ body {
     display: block;
 }
 
-.mtn-back  { z-index: 1; }
-.mtn-front { z-index: 2; }
+.mtn-back {
+    z-index: 1;
+}
+
+.mtn-front {
+    z-index: 2;
+}
 
 /* ===== CONTENT ===== */
 .content {
@@ -80,7 +87,8 @@ body {
 .scroll {
     position: absolute;
     z-index: 3;
-    right: clamp(1rem, 10vw, 190px); /* CHANGED: was fixed 190px */
+    right: clamp(1rem, 10vw, 190px);
+    /* CHANGED: was fixed 190px */
     bottom: 25px;
     display: flex;
     align-items: center;
@@ -136,7 +144,8 @@ body {
     cursor: pointer;
     font-family: "DM Sans", sans-serif;
     font-weight: 600;
-    white-space: nowrap; /* NEW: button text never wraps to 2 lines */
+    white-space: nowrap;
+    /* NEW: button text never wraps to 2 lines */
 }
 
 a {
@@ -170,7 +179,8 @@ a {
     margin-left: .5rem;
     margin-top: 3.5rem;
     cursor: pointer;
-    flex-shrink: 0; /* NEW: logo can't get squashed by flex */
+    flex-shrink: 0;
+    /* NEW: logo can't get squashed by flex */
 }
 
 /* CHANGED: the huge fixed paddings (15rem) are now fluid with clamp() */
@@ -210,14 +220,18 @@ a {
 .hero-title {
     font-family: "Instrument Serif", serif;
     font-weight: 400;
-    font-size: clamp(3rem, 9vw, 7rem); /* CHANGED: min 4rem → 3rem so it fits 320px phones */
+    font-size: clamp(3rem, 9vw, 7rem);
+    /* CHANGED: min 4rem → 3rem so it fits 320px phones */
     line-height: 0.95;
     letter-spacing: -0.03em;
     color: #fff;
-    margin-left: max(var(--gutter) - 6rem, 1.25rem); /* keeps your original 6rem offset (9rem → 3rem) on desktop, never below 1.25rem */
-    margin-right: 1.25rem; /* NEW: stops long words touching the right edge */
+    margin-left: max(var(--gutter) - 6rem, 4.25rem);
+    /* keeps your original 6rem offset (9rem → 3rem) on desktop, never below 1.25rem */
+    margin-right: 1.25rem;
+    /* NEW: stops long words touching the right edge */
     margin-top: 1rem;
-    overflow-wrap: break-word; /* NEW: safety net for long words */
+    overflow-wrap: break-word;
+    /* NEW: safety net for long words */
 }
 
 .hero-title em {
@@ -227,13 +241,15 @@ a {
 
 .hero-text {
     font-family: "DM Sans", sans-serif;
-    font-size: clamp(1rem, 2.2vw, 1.25rem); /* CHANGED: fluid size */
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    /* CHANGED: fluid size */
     line-height: 1.7;
     color: #fff1ec;
-    margin-left: max(var(--gutter) - 6rem, 1.25rem);
+    margin-left: max(var(--gutter) - 6rem, 4.25rem);
     margin-right: 1.25rem;
     margin-top: 1.2rem;
-    max-width: 40rem; /* NEW: keeps line length readable on wide screens */
+    max-width: 40rem;
+    /* NEW: keeps line length readable on wide screens */
 }
 
 /* ===== HERO BUTTONS ===== */
@@ -250,15 +266,17 @@ a {
     background: #f17863;
     font-family: "DM Sans", sans-serif;
     font-weight: 600;
-    margin-left: 0;              /* CHANGED: indent now comes from .bottom-btns */
-    margin-top: 0;               /* CHANGED: spacing now comes from .bottom-btns */
+    margin-left: 3rem;
+    /* CHANGED: indent now comes from .bottom-btns */
+    margin-top: 0;
+    /* CHANGED: spacing now comes from .bottom-btns */
     border-radius: 1rem;
     position: relative;
     z-index: 3;
     cursor: pointer;
 }
 
-.hero-bottom-btn > a {
+.hero-bottom-btn>a {
     color: #fff1ec;
 }
 
@@ -281,7 +299,8 @@ a {
     align-items: center;
     height: 3rem;
     padding: 0.5rem 1rem;
-    margin: 0;                   /* CHANGED: was margin-left:1rem; margin-top:3.5rem */
+    margin: 0;
+    /* CHANGED: was margin-left:1rem; margin-top:3.5rem */
     border-radius: 1rem;
     background: #fff;
     color: #000;
@@ -298,8 +317,10 @@ a {
    Before, the two buttons were forced side by side and overflowed on phones. */
 .bottom-btns {
     display: flex;
-    flex-wrap: wrap;             /* NEW: buttons drop to a new line when there's no room */
-    gap: 1rem;                   /* NEW: replaces margin-left:1rem; also spaces wrapped rows */
+    flex-wrap: wrap;
+    /* NEW: buttons drop to a new line when there's no room */
+    gap: 1rem;
+    /* NEW: replaces margin-left:1rem; also spaces wrapped rows */
     margin-left: var(--gutter);
     margin-right: 1.25rem;
     margin-top: 3.5rem;
@@ -356,7 +377,8 @@ a {
     .title {
         width: 4rem;
         height: 4rem;
-        margin-top: 2.5rem; /* smaller logo, smaller drop below the bar */
+        margin-top: 2.5rem;
+        /* smaller logo, smaller drop below the bar */
     }
 
     /* the big side paddings are what pushed nav items apart; drop them */
@@ -401,7 +423,11 @@ a {
     .title {
         width: 3rem;
         height: 3rem;
-        margin: 0;          /* sit inside the bar instead of hanging below it */
+        margin: 0;
+        /* sit inside the bar instead of hanging below it */
+        margin-top: 2.4rem;
+        margin-left: 0.5rem;
+
     }
 
     .nav-btn {
@@ -429,16 +455,19 @@ a {
     }
 
     .bottom-btns {
-        flex-direction: column;   /* stack the two buttons */
+        flex-direction: column;
+        /* stack the two buttons */
         gap: 0.75rem;
         margin-top: 2rem;
     }
 
     .hero-bottom-btn,
     .hero-bottom-btn-2 {
-        width: 100%;              /* full-width = easy thumb target */
+        width: 100%;
+        /* full-width = easy thumb target */
         max-width: 20rem;
         height: 3rem;
+        margin-left: 0rem;
     }
 
     .sun {
@@ -446,15 +475,18 @@ a {
         right: 15%;
         bottom: 20%;
         min-width: 70px;
-        box-shadow: 0 0 50px 18px rgba(247, 200, 152, .35); /* lighter glow = less overflow & cheaper to paint */
+        box-shadow: 0 0 50px 18px rgba(247, 200, 152, .35);
+        /* lighter glow = less overflow & cheaper to paint */
     }
 
     .mtn {
-        height: 28%;              /* shorter mountains so text has more room on tall, narrow screens */
+        height: 28%;
+        /* shorter mountains so text has more room on tall, narrow screens */
     }
 
     .scroll {
-        display: none;            /* decorative; would collide with the buttons */
+        display: none;
+        /* decorative; would collide with the buttons */
     }
 }
 
@@ -474,10 +506,16 @@ a {
 /* ---------- SHORT LANDSCAPE PHONES ---------- */
 @media (max-height: 500px) and (orientation: landscape) {
     .hero {
-        min-height: auto;         /* don't force 100svh when the screen is only ~350px tall */
+        min-height: auto;
+        /* don't force 100svh when the screen is only ~350px tall */
         padding-bottom: 8rem;
     }
 
-    .eyebrow { margin-top: 1.5rem; }
-    .bottom-btns { margin-top: 1.5rem; }
+    .eyebrow {
+        margin-top: 1.5rem;
+    }
+
+    .bottom-btns {
+        margin-top: 1.5rem;
+    }
 }
