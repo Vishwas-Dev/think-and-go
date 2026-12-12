@@ -519,3 +519,26 @@ a {
         margin-top: 1.5rem;
     }
 }
+
+/* from here css starts for the packages section */
+.packages-section {
+    font-family: var(--sans);
+    min-height: 100vh;
+    background-color: #fbf8f3;
+}
+
+/* starting package section  */
+
+.eyebrow {
+    margin-top: 3rem;
+    margin-left: 9rem;
+    color: #8c6572;
+}
+
+.package-title{
+     font-family:  var(--serif);
+}
+
+.package-title em {
+    color:#f17863;
+}

@@ -8,38 +8,49 @@
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- DM Sans for body, Instrument Serif for the italic headline bit -->
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600&display=swap"
       rel="stylesheet"
     />
     <!-- <link rel="stylesheet" href="index.css" /> -->
+    <!-- main custom styles, hero + mountains live in here -->
     <link rel="stylesheet" href="style.css" />
+
+    <!-- tailwindcss browser version -->
+    <!-- fine for now, switch to the proper build before deploying -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>think-and-go</title>
   </head>
 
   <body>
-    <!-- this is our navbar -->
+    <!-- HERO: navbar + headline + buttons + mountain background all sit in here -->
     <header class="hero">
+      <!-- this is our navbar -->
       <div class="nav">
+        <!-- logo goes in .title, still empty -->
         <h4><div class="title"></div></h4>
+        <!-- TODO: add real hrefs once the sections exist -->
         <h5 class="package"><a href="" class="nav-text">Packages </a></h5>
-        <h5 class="about"><a href=""  class="nav-text">About </a></h5>
-        <h5 class="faq"><a href=""  class="nav-text">FAQ </a></h5>
+        <h5 class="about"><a href="" class="nav-text">About </a></h5>
+        <h5 class="faq"><a href="" class="nav-text">FAQ </a></h5>
         <div class="nav-btn">
+          <!-- replace yourNumber with the real number (country code, no + or spaces) -->
           <a href="https://wa.me/yourNumber"> WhatsApp us </a>
+          <!-- whatsapp icon here later -->
           <div class="icon"></div>
         </div>
       </div>
 
       <!-- this div is for hero text -->
+      <!-- careful: .hero-text is used on the <p> below too, check the css doesn't clash -->
       <div class="hero-text">
         <p class="eyebrow">Thoughtful journeys, made personal</p>
+        <!-- <br /> forces the line break, <em> gets the serif italic look -->
         <h1 class="hero-title">
           Travel that feels <br /><em>made for you</em>
         </h1>
@@ -51,18 +62,22 @@
       <!-- hero bottom button  -->
 
       <div class="bottom-btns">
+        <!-- primary cta -->
         <div class="hero-bottom-btn">
           <a href=""> Explore Packages </a>
           <!-- <div class="hero-bottom-arrow"></div> -->
         </div>
+        <!-- secondary cta (outlined) -->
         <div class="hero-bottom-btn-2">
           <a href="">Plan my trip </a>
         </div>
       </div>
 
       <!-- this down part is for background theme -->
+      <!-- sun, positioned in css -->
       <div class="sun"></div>
       <!-- BACK LAYER: brown hill + see-through light mountains -->
+      <!-- preserveAspectRatio none so it stretches to full width on any screen -->
       <svg
         class="mtn mtn-back"
         viewBox="0 0 1892 300"
@@ -70,6 +85,7 @@
         aria-hidden="true"
       >
         <defs>
+          <!-- gradient for the brown hill (hill is commented out for now) -->
           <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#d08a6c" />
             <stop offset="1" stop-color="#6a5a5a" />
@@ -86,6 +102,7 @@
       </svg>
 
       <!-- FRONT LAYER: dark solid mountains -->
+      <!-- same viewBox as the back layer so the peaks line up -->
       <svg
         class="mtn mtn-front"
         viewBox="0 0 1892 300"
@@ -99,7 +116,27 @@
       </svg>
 
       <div class="content"><!-- navbar, headline, text, buttons --></div>
+      <!-- scroll hint at the bottom of the hero, <i> is the little line/arrow in css -->
       <div class="scroll"><span>Scroll to wander</span><i></i></div>
     </header>
+
+    <!-- Packages Section -->
+    <!-- just the heading so far, cards come next -->
+    <section class="section packages-section">
+      <div class="container">
+        <div class="top-container">
+          <p
+            class="eyebrow flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8c6572] before:content-[''] before:block before:h-[.1rem] before:w-7 before:bg-orange-400"
+          >
+            Find your escape
+          </p>
+          <h2 class="package-title">
+            Pick your kind
+            <br />
+            <em>of trip</em>
+          </h2>
+        </div>
+      </div>
+    </section>
   </body>
 </html>
