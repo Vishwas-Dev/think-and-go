@@ -34,7 +34,7 @@ body {
     position: relative;
     min-height: 100svh;
     overflow: hidden;
-    color: #fff;
+    color: #ffffff;
     padding-bottom: 6rem;
     /* NEW: keeps buttons clear of the mountains when content gets tall on phones */
     background:
@@ -528,6 +528,10 @@ a {
 }
 
 /* starting package section  */
+.top-container{
+   
+    
+}
 
 .eyebrow {
     margin-top: 3rem;
@@ -537,9 +541,23 @@ a {
 
 .package-title{
      font-family:  var(--serif);
+      margin-left: 8.8rem;
+      padding-bottom: 1rem;
+      font-size:clamp(2rem, 4.12rem, 5rem);
 }
 
 .package-title em {
+    display: flex;
     color:#f17863;
-    /* color:#f17863; */
+   margin-top: -1.8rem;
+}
+
+.package-title-right{
+    display: flex;
+    justify-self: end;
+    margin-right: 10rem;
+    margin-top: -4rem;
+    color: #746d78;
+    line-height: 1.5;
+    font-size: .7rem;
 }
