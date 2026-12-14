@@ -528,10 +528,7 @@ a {
 }
 
 /* starting package section  */
-.top-container{
-   
-    
-}
+.top-container {}
 
 .eyebrow {
     margin-top: 3rem;
@@ -539,20 +536,20 @@ a {
     color: #8c6572;
 }
 
-.package-title{
-     font-family:  var(--serif);
-      margin-left: 8.8rem;
-      padding-bottom: 1rem;
-      font-size:clamp(2rem, 4.12rem, 5rem);
+.package-title {
+    font-family: var(--serif);
+    margin-left: 8.8rem;
+    padding-bottom: 1rem;
+    font-size: clamp(2rem, 3.12rem, 5rem);
 }
 
 .package-title em {
     display: flex;
-    color:#f17863;
-   margin-top: -1.8rem;
+    color: #f17863;
+    margin-top: -1.8rem;
 }
 
-.package-title-right{
+.package-title-right {
     display: flex;
     justify-self: end;
     margin-right: 10rem;
@@ -561,3 +558,24 @@ a {
     line-height: 1.5;
     font-size: .7rem;
 }
+
+
+/* centre conatiner */
+.centre-container {
+    width: 75%;
+    max-width: calc(100% - 20px);
+    height: 31rem;
+    max-height: calc(100% - 20px);
+    margin: 0 auto;
+    padding: 0 10px;
+    background: black;
+    margin-top: 1rem;
+}
+
+.grid-conatiner {
+    margin-top: 2rem;
+}
+/* .box1 {
+    width: 200px;
+    background: green;
+} */
