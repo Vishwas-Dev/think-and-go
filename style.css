@@ -13,7 +13,7 @@
 
     /* CHANGED: one variable controls the left indent of all hero text.
        clamp(min, preferred, max) = shrinks smoothly on small screens
-       and never goes past 9rem on big ones. */
+       and never goes past 9rem on big ones.  */
     --gutter: clamp(1.25rem, 6vw, 9rem);
 }
 
